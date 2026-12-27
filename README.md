@@ -23,8 +23,9 @@ Application ID: `com.pgbsoftware.buba`.
 
 ## Translations: help wanted
 
-All translations were made by Claude Code. Native speakers did not check them
-yet, so mistakes are possible. The warnings are the most important texts.
+All translations were made by Claude Code. A native speaker checked only the
+Polish texts, so mistakes are possible in the other languages. The warnings are
+the most important texts.
 
 Do you speak one of the languages? Please test the app and
 [open an issue](https://github.com/pawciobiel/qr-code-buba/issues/new) or a pull
