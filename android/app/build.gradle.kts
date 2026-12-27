@@ -34,6 +34,12 @@ android {
         versionName = flutter.versionName
     }
 
+    // F-Droid rejects this block: it is encrypted, and only Google can read it.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     signingConfigs {
         if (keyFile.exists()) {
             create("release") {
