@@ -52,6 +52,14 @@ in `fastlane/metadata/android`.
 Both versions can be on one phone. `key.properties` is not in the repository. It
 has `storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
 
+### Release
+
+1. `go-task release:key` makes the key and `android/key.properties` (once). Keep a
+   copy of both in a safe place: without them, no update of the app is possible.
+2. `gh auth login` (once).
+3. `go-task release` does the checks, builds, and publishes the version from
+   `pubspec.yaml` on GitHub.
+
 ### Environment
 
 - Alpine (musl) has no Flutter debug engine. All Flutter commands run in the
@@ -120,10 +128,10 @@ copy each day, when the user opens the app.
 ## TODO
 
 - [x] Test on a real phone: camera, torch, speed of the scan (moto g56 5G).
-- [ ] Make a release signing key and `android/key.properties`.
+- [ ] Make the release signing key: `go-task release:key`.
 - [ ] Add lists of dangerous sites for Slovakia, Italy and Ukraine.
 - [ ] Ask native speakers to check the languages other than Polish and English.
-- [ ] Publish `v1.0.0` on GitHub with signed APKs.
+- [ ] Publish `v1.0.0` on GitHub: `go-task release`.
 - [ ] Publish on F-Droid (its policy asks for 6 months of public development:
       June 2027, or some users before that).
 - [ ] Publish on Google Play (needs a privacy policy).

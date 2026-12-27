@@ -41,6 +41,20 @@ tasks:
       - '{{.RUN}} flutter build apk --release --split-per-abi {{.CLI_ARGS}}'
       - ls -lh {{.APK}}/*-release.apk
 
+  release:key:
+    desc: Make the release signing key (once). Asks for a password
+    interactive: true
+    cmds:
+      - tool/release_key.sh
+
+  release:
+    desc: Check, build, and publish the version from pubspec.yaml on GitHub
+    cmds:
+      - tool/release.sh
+      - task: check
+      - task: apk:release
+      - tool/release.sh publish
+
   emulator:create:
     desc: Create the emulator (once)
     cmds:
