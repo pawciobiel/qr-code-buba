@@ -16,6 +16,7 @@ const appLanguages = {
   'en': 'English',
   'de': 'Deutsch',
   'es': 'Español',
+  'fr': 'Français',
   'it': 'Italiano',
   'lv': 'Latviešu',
   'lt': 'Lietuvių',

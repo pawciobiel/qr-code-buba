@@ -5,8 +5,8 @@
 A safe QR code scanner for Android. It is easy to use, works without Google
 services, and never opens anything by itself.
 
-- In 15 languages: English, German, Spanish, Italian, Latvian, Lithuanian,
-  Polish, Portuguese (Brazil and Portugal), Slovak, Swedish, Ukrainian,
+- In 16 languages: English, French, German, Spanish, Italian, Latvian,
+  Lithuanian, Polish, Portuguese (Brazil and Portugal), Slovak, Swedish, Ukrainian,
   Chinese, Japanese and Korean.
 - Live scan, torch, copy, and the last 100 codes.
 - Shows the real site, all parameters and warnings before a link opens.
