@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 
-const _channel = MethodChannel('com.pgbsoftware.buba/settings');
+const _channel = MethodChannel('io.github.pawciobiel.buba/settings');
 
 /// Opens the settings page of this app, where the user can allow the camera.
 Future<void> openAppSettings() => _channel.invokeMethod<void>('open');

@@ -11,7 +11,7 @@ val keyFile = rootProject.file("key.properties")
 val key = Properties().apply { if (keyFile.exists()) keyFile.inputStream().use(::load) }
 
 android {
-    namespace = "com.pgbsoftware.buba"
+    namespace = "io.github.pawciobiel.buba"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,7 +21,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.pgbsoftware.buba"
+        applicationId = "io.github.pawciobiel.buba"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

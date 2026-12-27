@@ -19,7 +19,7 @@ services, and never opens anything by itself.
 |---|---|---|---|---|---|
 | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_scan.png" width="140" alt="Scan"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_danger.png" width="140" alt="A site on a list"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_safe.png" width="140" alt="No danger found"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_choose.png" width="140" alt="Several codes"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_settings.png" width="140" alt="Settings"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_about.png" width="140" alt="About"> |
 
-Application ID: `com.pgbsoftware.buba`.
+Application ID: `io.github.pawciobiel.buba`.
 
 ## Translations: help wanted
 
@@ -45,7 +45,7 @@ in `fastlane/metadata/android`.
 
 | | debug | release |
 |---|---|---|
-| ID | `com.pgbsoftware.buba.debug` | `com.pgbsoftware.buba` |
+| ID | `io.github.pawciobiel.buba.debug` | `io.github.pawciobiel.buba` |
 | Name | Buba DEBUG, yellow icon | QR Code Buba, green icon |
 | Key | debug | `android/key.properties`, or debug if there is no file |
 
