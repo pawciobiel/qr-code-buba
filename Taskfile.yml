@@ -1,0 +1,79 @@
+# Usage: go-task <task>
+version: '3'
+
+vars:
+  RUN: tool/chroot.sh
+  AVD: buba
+  APK: build/app/outputs/flutter-apk
+
+tasks:
+  default:
+    silent: true
+    cmds: [go-task --list]
+
+  check:
+    desc: Check the format, analyse, and run the tests
+    cmds:
+      - '{{.RUN}} dart format --output=none --set-exit-if-changed lib test tool'
+      - '{{.RUN}} flutter analyze'
+      - '{{.RUN}} flutter test --timeout 30s {{.CLI_ARGS}}'
+
+  test:
+    desc: 'Run tests. Example: go-task test -- test/link_safety'
+    cmds:
+      - '{{.RUN}} flutter test --timeout 30s {{.CLI_ARGS}}'
+
+  icons:
+    desc: Draw the launcher icons from the mascot
+    cmds:
+      - '{{.RUN}} flutter test tool/render_icons.dart'
+
+  apk:debug:
+    desc: Build the debug APK (its own ID, "Buba DEBUG")
+    cmds:
+      - '{{.RUN}} flutter build apk --debug {{.CLI_ARGS}}'
+      - ls -lh {{.APK}}/app-debug.apk
+
+  apk:release:
+    desc: Build one release APK for each processor type
+    aliases: [apk]
+    cmds:
+      - '{{.RUN}} flutter build apk --release --split-per-abi {{.CLI_ARGS}}'
+      - ls -lh {{.APK}}/*-release.apk
+
+  emulator:create:
+    desc: Create the emulator (once)
+    cmds:
+      - echo no | {{.RUN}} avdmanager create avd -n {{.AVD}} -k 'system-images;android-35;google_apis;x86_64' -d pixel_6
+
+  emulator:
+    desc: 'Start the emulator (QEMU). Without a window: go-task emulator -- -no-window'
+    cmds:
+      - tool/emulator.sh {{.AVD}} {{.CLI_ARGS}}
+
+  run:debug:
+    desc: Run the debug version with hot reload, on a phone or the emulator (starts it if necessary)
+    aliases: [run]
+    interactive: true
+    cmds:
+      - tool/device.sh {{.AVD}}
+      - '{{.RUN}} flutter run --debug {{.CLI_ARGS}}'
+
+  run:release:
+    desc: Run the release version, on a phone or the emulator (starts it if necessary)
+    interactive: true
+    cmds:
+      - tool/device.sh {{.AVD}}
+      - '{{.RUN}} flutter run --release {{.CLI_ARGS}}'
+
+  phone:
+    desc: Install the release APK on a phone connected with USB
+    deps: [apk:release]
+    cmds:
+      - '{{.RUN}} adb -d install -r {{.APK}}/app-arm64-v8a-release.apk'
+
+  shell:
+    desc: Open a shell in the chroot
+    interactive: true
+    cmds:
+      - '{{.RUN}} bash'

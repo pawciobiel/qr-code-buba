@@ -1,0 +1,49 @@
+# A daily copy of the Phishing.Database list. Its authors ask apps not to
+# download from their server. The app reads the copy from the release "lists".
+name: Copy the list of dangerous sites
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lists
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download
+        run: |
+          curl -fsSLR --compressed --retry 2 --retry-delay 60 \
+            -o phishing-domains.txt \
+            https://phish.co.za/latest/phishing-domains-ACTIVE.txt
+          curl -fsSL --retry 2 -o LICENSE-Phishing.Database.txt \
+            https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/LICENSE
+
+      - name: Check
+        run: |
+          # A broken or old list must not replace the last good copy.
+          test "$(grep -cE '^[a-z0-9_-]+(\.[a-z0-9_-]+)+$' phishing-domains.txt)" -gt 100000
+          test -n "$(find phishing-domains.txt -mtime -7)"
+          grep -q 'MIT License' LICENSE-Phishing.Database.txt
+          gzip -9n phishing-domains.txt
+
+      - name: Publish
+        run: |
+          gh release view lists >/dev/null 2>&1 ||
+            gh release create lists --prerelease --latest=false \
+              --title 'List of dangerous sites (data, not the app)' \
+              --notes 'A daily copy of the active domains from https://github.com/Phishing-Database/Phishing.Database (MIT licence, see the file). QR Code Buba downloads it.'
+          gh release upload lists --clobber \
+            LICENSE-Phishing.Database.txt phishing-domains.txt.gz
