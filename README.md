@@ -87,8 +87,10 @@ Checked on 2026-12-27.
 - [Phishing.Database](https://github.com/Phishing-Database/Phishing.Database):
   MIT, keep the notice with a copy. About 6 downloads per minute per IP address.
   The authors cannot guarantee that no entry has terms of a third party.
-  They ask apps to use their own server, so `.github/workflows/lists.yml` puts a
-  daily copy with the notice in the release `lists`. GitHub stops the daily run
+- Why we have a copy of Phishing.Database: the authors ask apps to use their own
+  server, and all phones on one Wi-Fi network (a school) share the limit above.
+  `.github/workflows/lists.yml` puts a daily copy with the notice in the release
+  `lists`. CERT Polska has no such limit: the app downloads it directly. GitHub stops the daily run
   after 60 days without activity in the repository: start it again on the page
   "Actions". The app does not accept a copy older than 7 days as current.
 
