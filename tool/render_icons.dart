@@ -9,6 +9,36 @@ import 'package:qr_code_buba/widgets/mascot.dart';
 const _green = Color(0xFFBFE8CC);
 const _res = 'android/app/src/main/res';
 
+/// The address of this project. In capitals the code has fewer squares, and
+/// GitHub accepts them. From: qrencode -l L -m 0 -t ASCII `text`
+const _realQr = [
+  '#######.##..###.#.#######',
+  '#.....#.###...#...#.....#',
+  '#.###.#.#.##..##..#.###.#',
+  '#.###.#.##..####..#.###.#',
+  '#.###.#....#.####.#.###.#',
+  '#.....#.#..#....#.#.....#',
+  '#######.#.#.#.#.#.#######',
+  '.........#.#..###........',
+  '##..###....####.#..#.####',
+  '...#.#..####..#...#.##...',
+  '####..###..#.##.#..#..#..',
+  '##.##...#.##..###.##..###',
+  '#.#..####.#....##...#....',
+  '#.#..#..#....#.###..##...',
+  '.....##.##..##.##..#.#.##',
+  '..##...##.#.#..##.##.##..',
+  '#####.#.###.##..#######.#',
+  '........#.####.##...####.',
+  '#######..#...####.#.#.##.',
+  '#.....#.##...#..#...#....',
+  '#.###.#.##.##...######.##',
+  '#.###.#..##.##.#####...##',
+  '#.###.#..##...#..#..##.#.',
+  '#.....#.#.##...#....#..##',
+  '#######.#.##.####.###.#.#',
+];
+
 /// Not a real code: with larger squares, it is clear also on a small icon.
 const _qr = [
   '#####.#####',
@@ -24,11 +54,14 @@ const _qr = [
   '#####..#.##',
 ];
 
-/// Buba with a QR code in the mouth.
-void _paintIcon(Canvas canvas, double side) {
+/// Buba with a QR code in the mouth. A [real] code needs a large icon.
+void _paintIcon(Canvas canvas, double side, {required bool real}) {
   const MascotPainter(MascotMood.happy).paint(canvas, Size.square(side));
   // The painter leaves the canvas with 100 units on each side.
-  const card = Rect.fromLTWH(30, 64.5, 40, 40);
+  // The real code gets a larger card, for the empty edge that a scanner needs.
+  final card = real
+      ? const Rect.fromLTWH(26.5, 62, 47, 47)
+      : const Rect.fromLTWH(30, 64.5, 40, 40);
   final shape = RRect.fromRectAndRadius(card, const Radius.circular(5));
   canvas
     ..drawRRect(shape, Paint()..color = Colors.white)
@@ -39,15 +72,18 @@ void _paintIcon(Canvas canvas, double side) {
         ..style = PaintingStyle.stroke
         ..strokeWidth = 2,
     );
-  const module = 3.0;
+  final code = real ? _realQr : _qr;
+  // Whole pixels: all squares of the real code have the same size.
+  final module = real ? 6 * 100 / side : 3.0;
+  final start = card.center - const Offset(1, 1) * (code.length * module / 2);
   final dark = Paint()
     ..color = Colors.black
     ..isAntiAlias = false;
-  for (final (y, row) in _qr.indexed) {
+  for (final (y, row) in code.indexed) {
     for (var x = 0; x < row.length; x++) {
       if (row[x] != '#') continue;
       canvas.drawRect(
-        Rect.fromLTWH(33.5 + x * module, 68 + y * module, module, module),
+        start + Offset(x * module, y * module) & Size.square(module),
         dark,
       );
     }
@@ -58,6 +94,7 @@ Future<void> _render(
   String path,
   int size, {
   required double mascot,
+  bool real = false,
   void Function(Canvas, double)? background,
 }) async {
   final recorder = ui.PictureRecorder();
@@ -67,7 +104,7 @@ Future<void> _render(
   final inner = side * mascot;
   // The code is below the chin, so move all up a little.
   canvas.translate((side - inner) / 2, (side - inner) / 2 - inner * 0.03);
-  _paintIcon(canvas, inner);
+  _paintIcon(canvas, inner, real: real);
   final image = await recorder.endRecording().toImage(size, size);
   final data = await image.toByteData(format: ui.ImageByteFormat.png);
   File(path)
@@ -109,6 +146,7 @@ void main() {
         'fastlane/metadata/android/en-US/images/icon.png',
         512,
         mascot: 0.76,
+        real: true,
         background: (canvas, side) => canvas.drawRect(
           Rect.fromLTWH(0, 0, side, side),
           Paint()..color = _green,

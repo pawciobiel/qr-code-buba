@@ -1,0 +1,15 @@
+QR Code Buba is a simple and safe QR code scanner for everybody, also for children and people who are not technical. It opens nothing by itself.
+
+* Scans only when you press the button. With several codes in view, you choose one.
+* Shows the real destination and all parameters of a link, and asks before it opens it.
+* Warns about short links, pages without encryption, look-alike letters, social media and more.
+* Checks each link on the phone against lists of dangerous sites: CERT Polska and Phishing.Database. You can turn each list on or off.
+* Can block links to social media and video sites.
+* Shows Wi-Fi, contacts and other codes only as text that you can copy.
+* Keeps the last 100 codes on the phone. Has a torch, large buttons and three themes.
+
+No ads, no account, no tracking, no Google services. The app uses the internet only to download the lists. It never sends a scanned address to check it.
+
+No list has all dangerous sites. If a link looks strange, do not open it.
+
+QR Code Buba is an independent project. The authors of the lists do not support or certify it.

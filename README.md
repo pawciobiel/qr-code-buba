@@ -1,5 +1,7 @@
 # QR Code Buba
 
+<img src="fastlane/metadata/android/en-US/images/icon.png" width="256" alt="Buba with a QR code of this project">
+
 A safe QR code scanner for Android. It is easy to use, works without Google
 services, and never opens anything by itself.
 
@@ -9,6 +11,10 @@ services, and never opens anything by itself.
   dangerous sites: CERT Polska and Phishing.Database.
 - The scanned codes stay on the phone. The app downloads whole lists, and
   does not send the address that it checks.
+
+| Scan | A site on a list | No danger found | Several codes | Settings |
+|---|---|---|---|---|
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_scan.png" width="160" alt="Scan"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_danger.png" width="160" alt="A site on a list"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_safe.png" width="160" alt="No danger found"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_choose.png" width="160" alt="Several codes"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_settings.png" width="160" alt="Settings"> |
 
 Application ID: `com.pgbsoftware.buba`.
 
@@ -103,7 +109,9 @@ copy each day, when the user opens the app.
 - [ ] Make a release signing key and `android/key.properties`.
 - [ ] Add lists of dangerous sites for Slovakia, Italy and Ukraine.
 - [ ] Add languages: Ukrainian, Italian, Slovak, maybe Lithuanian.
-- [ ] Publish on F-Droid.
+- [ ] Publish `v1.0.0` on GitHub with signed APKs.
+- [ ] Publish on F-Droid (its policy asks for 6 months of public development:
+      June 2027, or some users before that).
 - [ ] Publish on Google Play (needs a privacy policy).
 - [ ] Add iOS and publish on the App Store: needs a Mac with Xcode, an iPhone for
       tests, and an Apple developer account.

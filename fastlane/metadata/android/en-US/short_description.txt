@@ -1,0 +1,1 @@
+Safe QR code scanner: see where a link goes before you open it
