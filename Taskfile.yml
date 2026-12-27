@@ -55,6 +55,15 @@ tasks:
       - task: apk:release
       - tool/release.sh publish
 
+  play:
+    desc: Build the bundle (AAB) and collect all files for Google Play in build/play
+    preconditions:
+      - sh: test -f android/key.properties
+        msg: 'No release key. Run: go-task release:key'
+    cmds:
+      - '{{.RUN}} flutter build appbundle --release {{.CLI_ARGS}}'
+      - tool/play.sh
+
   emulator:create:
     desc: Create the emulator (once)
     cmds:

@@ -2,6 +2,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_code_buba/widgets/mascot.dart';
@@ -59,6 +60,44 @@ Future<void> _render(
     ..writeAsBytesSync(data!.buffer.asUint8List());
 }
 
+/// The wide picture for the top of the page on Google Play.
+Future<void> _renderFeatureGraphic(String path) async {
+  for (final weight in ['Regular', 'Black']) {
+    final font = File(
+      '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/material_fonts/Roboto-$weight.ttf',
+    ).readAsBytesSync();
+    await (FontLoader(
+      'Roboto$weight',
+    )..addFont(Future.value(ByteData.sublistView(font)))).load();
+  }
+  const size = Size(1024, 500);
+  final recorder = ui.PictureRecorder();
+  final canvas = Canvas(recorder)
+    ..drawRect(Offset.zero & size, Paint()..color = _green);
+
+  void write(String text, String font, double fontSize, double top) =>
+      (TextPainter(
+        text: TextSpan(
+          text: text,
+          style: TextStyle(
+            fontFamily: font,
+            fontSize: fontSize,
+            height: 1.1,
+            color: const Color(0xFF12452A),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: 500)).paint(canvas, Offset(470, top));
+  write('QR Code\nBuba', 'RobotoBlack', 92, 105);
+  write('See where a link goes\nbefore you open it', 'RobotoRegular', 40, 325);
+
+  canvas.translate(65, 60);
+  _paintIcon(canvas, 350, real: true);
+  final image = await recorder.endRecording().toImage(1024, 500);
+  final data = await image.toByteData(format: ui.ImageByteFormat.png);
+  File(path).writeAsBytesSync(data!.buffer.asUint8List());
+}
+
 void main() {
   testWidgets('icons', (tester) async {
     await tester.runAsync(() async {
@@ -98,6 +137,9 @@ void main() {
           Rect.fromLTWH(0, 0, side, side),
           Paint()..color = _green,
         ),
+      );
+      await _renderFeatureGraphic(
+        'fastlane/metadata/android/en-US/images/featureGraphic.png',
       );
     });
   });

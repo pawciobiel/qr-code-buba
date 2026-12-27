@@ -21,6 +21,8 @@ services, and never opens anything by itself.
 
 Application ID: `io.github.pawciobiel.buba`.
 
+[Privacy policy](PRIVACY.md): the app does not collect data.
+
 ## Translations: help wanted
 
 All translations were made by Claude Code. A native speaker checked only the
@@ -59,6 +61,10 @@ has `storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
 2. `gh auth login` (once).
 3. `go-task release` does the checks, builds, and publishes the version from
    `pubspec.yaml` on GitHub.
+4. `go-task play` collects the files for Google Play in `build/play`.
+
+The version is in `pubspec.yaml` and in `lib/settings/about_page.dart`. The number
+after `+` must increase for each release.
 
 ### Environment
 
@@ -134,7 +140,8 @@ copy each day, when the user opens the app.
 - [x] Publish `v1.0.0` on GitHub: `go-task release`.
 - [ ] Publish on F-Droid (its policy asks for 6 months of public development:
       June 2027, or some users before that).
-- [ ] Publish on Google Play (needs a privacy policy).
+- [ ] Publish on Google Play: a closed test with 12 persons for 14 days, then
+      production.
 - [ ] Add iOS and publish on the App Store: needs a Mac with Xcode, an iPhone for
       tests, and an Apple developer account.
 

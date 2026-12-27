@@ -150,4 +150,22 @@ final _t =
       'sv': 'Ingen app kan öppna den här länken',
       'uk': 'Жоден застосунок не може відкрити це посилання',
       'zh': '没有应用可以打开此链接',
+    } +
+    {
+      'en': 'Privacy policy',
+      'pl': 'Polityka prywatności',
+      'de': 'Datenschutzerklärung',
+      'es': 'Política de privacidad',
+      'fr': 'Politique de confidentialité',
+      'it': 'Informativa sulla privacy',
+      'ja': 'プライバシーポリシー',
+      'ko': '개인정보 처리방침',
+      'lt': 'Privatumo politika',
+      'lv': 'Privātuma politika',
+      'pt': 'Política de privacidade',
+      'pt-BR': 'Política de Privacidade',
+      'sk': 'Zásady ochrany súkromia',
+      'sv': 'Integritetspolicy',
+      'uk': 'Політика конфіденційності',
+      'zh': '隐私政策',
     };

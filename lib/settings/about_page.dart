@@ -7,19 +7,22 @@ import '../widgets/mascot_with_code.dart';
 import 'about_page.i18n.dart';
 
 /// The same as in `pubspec.yaml`: a test compares them.
-const appVersion = '1.0.0';
+const appVersion = '1.0.1';
 
 const _sourceCode = 'github.com/pawciobiel/qr-code-buba';
+
+/// Google Play asks for this link also in the app.
+const _privacyPolicy = '$_sourceCode/blob/master/PRIVACY.md';
 
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
 
-  Future<void> _openSourceCode(BuildContext context) async {
+  Future<void> _open(BuildContext context, String address) async {
     final messenger = ScaffoldMessenger.of(context);
     var opened = false;
     try {
       opened = await launchUrl(
-        Uri.parse('https://$_sourceCode'),
+        Uri.parse('https://$address'),
         mode: LaunchMode.externalApplication,
       );
     } on PlatformException {
@@ -83,9 +86,15 @@ class AboutPage extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             FilledButton.icon(
-              onPressed: () => _openSourceCode(context),
+              onPressed: () => _open(context, _sourceCode),
               icon: const Icon(Icons.open_in_new_rounded),
               label: Text('Source code on GitHub'.i18n),
+            ),
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: () => _open(context, _privacyPolicy),
+              icon: const Icon(Icons.lock_rounded),
+              label: Text('Privacy policy'.i18n),
             ),
             const SizedBox(height: 10),
             const Text(
