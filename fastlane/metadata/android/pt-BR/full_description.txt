@@ -1,0 +1,15 @@
+O QR Code Buba é um leitor de códigos QR simples e seguro para todos, inclusive crianças e pessoas sem conhecimento técnico. Ele não abre nada sozinho.
+
+* Só lê quando você toca no botão. Se houver vários códigos, você escolhe um.
+* Mostra o destino real e todos os parâmetros de um link e pergunta antes de abri-lo.
+* Avisa sobre links curtos, páginas sem criptografia, letras parecidas, redes sociais e mais.
+* Verifica cada link no celular com listas de sites perigosos: CERT Polska e Phishing.Database. Você pode desativar cada lista.
+* Pode bloquear links de redes sociais e sites de vídeos.
+* Mostra redes Wi-Fi, contatos e outros códigos só como texto para copiar.
+* Guarda os últimos 100 códigos no celular. Tem lanterna, botões grandes e três temas.
+
+Sem anúncios, sem conta, sem rastreamento, sem serviços do Google. O aplicativo usa a internet só para baixar as listas. Nunca envia um endereço lido para verificá-lo.
+
+Nenhuma lista tem todos os sites perigosos. Se um link parecer estranho, não o abra.
+
+O QR Code Buba é um projeto independente. Os autores das listas não o apoiam nem o certificam.

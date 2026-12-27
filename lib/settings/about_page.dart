@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../app.dart';
-import '../widgets/mascot.dart';
+import '../widgets/mascot_with_code.dart';
 import 'about_page.i18n.dart';
 
 /// The same as in `pubspec.yaml`: a test compares them.
@@ -46,8 +46,15 @@ class AboutPage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Center(child: Mascot(size: 140)),
-            const SizedBox(height: 12),
+            const Center(child: MascotWithCode(width: 260)),
+            const SizedBox(height: 10),
+            Text(
+              'Show this code to a friend. It opens the page of the project.'
+                  .i18n,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 16),
+            ),
+            const SizedBox(height: 16),
             const Text(
               appName,
               textAlign: TextAlign.center,

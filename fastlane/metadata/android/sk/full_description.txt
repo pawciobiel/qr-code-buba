@@ -1,0 +1,15 @@
+QR Code Buba je jednoduchý a bezpečný skener QR kódov pre každého, aj pre deti a ľudí bez technických znalostí. Sám nič neotvára.
+
+* Skenuje až po stlačení tlačidla. Ak je vidieť viac kódov, vyberiete si jeden.
+* Ukáže skutočný cieľ a všetky parametre odkazu a pred otvorením sa opýta.
+* Upozorní na skrátené odkazy, stránky bez šifrovania, podobné písmená, sociálne siete a ďalšie.
+* Kontroluje každý odkaz v telefóne podľa zoznamov nebezpečných stránok: CERT Polska a Phishing.Database. Každý zoznam možno vypnúť.
+* Môže blokovať odkazy na sociálne siete a stránky s videami.
+* Wi-Fi, kontakty a iné kódy zobrazí len ako text na kopírovanie.
+* Pamätá si posledných 100 kódov v telefóne. Má svetlo, veľké tlačidlá a tri motívy.
+
+Bez reklám, bez účtu, bez sledovania, bez služieb Google. Aplikácia používa internet iba na sťahovanie zoznamov. Naskenovanú adresu nikdy neposiela na kontrolu.
+
+Žiadny zoznam neobsahuje všetky nebezpečné stránky. Ak odkaz vyzerá zvláštne, neotvárajte ho.
+
+QR Code Buba je nezávislý projekt. Autori zoznamov ho nepodporujú ani necertifikujú.

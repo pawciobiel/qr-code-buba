@@ -118,6 +118,7 @@ class _ScannerPageState extends ConsumerState<ScannerPage> {
                     ),
                   ),
                 ),
+                const SizedBox(width: 10),
                 IconButton.filledTonal(
                   tooltip: 'Settings'.i18n,
                   icon: const Icon(Icons.settings_rounded),

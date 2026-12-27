@@ -5,39 +5,10 @@ import 'dart:ui' as ui;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_code_buba/widgets/mascot.dart';
+import 'package:qr_code_buba/widgets/mascot_with_code.dart';
 
 const _green = Color(0xFFBFE8CC);
 const _res = 'android/app/src/main/res';
-
-/// The address of this project. In capitals the code has fewer squares, and
-/// GitHub accepts them. From: qrencode -l L -m 0 -t ASCII `text`
-const _realQr = [
-  '#######.##..###.#.#######',
-  '#.....#.###...#...#.....#',
-  '#.###.#.#.##..##..#.###.#',
-  '#.###.#.##..####..#.###.#',
-  '#.###.#....#.####.#.###.#',
-  '#.....#.#..#....#.#.....#',
-  '#######.#.#.#.#.#.#######',
-  '.........#.#..###........',
-  '##..###....####.#..#.####',
-  '...#.#..####..#...#.##...',
-  '####..###..#.##.#..#..#..',
-  '##.##...#.##..###.##..###',
-  '#.#..####.#....##...#....',
-  '#.#..#..#....#.###..##...',
-  '.....##.##..##.##..#.#.##',
-  '..##...##.#.#..##.##.##..',
-  '#####.#.###.##..#######.#',
-  '........#.####.##...####.',
-  '#######..#...####.#.#.##.',
-  '#.....#.##...#..#...#....',
-  '#.###.#.##.##...######.##',
-  '#.###.#..##.##.#####...##',
-  '#.###.#..##...#..#..##.#.',
-  '#.....#.#.##...#....#..##',
-  '#######.#.##.####.###.#.#',
-];
 
 /// Not a real code: with larger squares, it is clear also on a small icon.
 const _qr = [
@@ -58,35 +29,11 @@ const _qr = [
 void _paintIcon(Canvas canvas, double side, {required bool real}) {
   const MascotPainter(MascotMood.happy).paint(canvas, Size.square(side));
   // The painter leaves the canvas with 100 units on each side.
-  // The real code gets a larger card, for the empty edge that a scanner needs.
-  final card = real
-      ? const Rect.fromLTWH(26.5, 62, 47, 47)
-      : const Rect.fromLTWH(30, 64.5, 40, 40);
-  final shape = RRect.fromRectAndRadius(card, const Radius.circular(5));
-  canvas
-    ..drawRRect(shape, Paint()..color = Colors.white)
-    ..drawRRect(
-      shape,
-      Paint()
-        ..color = const Color(0xFF3B2618)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
-    );
-  final code = real ? _realQr : _qr;
-  // Whole pixels: all squares of the real code have the same size.
-  final module = real ? 6 * 100 / side : 3.0;
-  final start = card.center - const Offset(1, 1) * (code.length * module / 2);
-  final dark = Paint()
-    ..color = Colors.black
-    ..isAntiAlias = false;
-  for (final (y, row) in code.indexed) {
-    for (var x = 0; x < row.length; x++) {
-      if (row[x] != '#') continue;
-      canvas.drawRect(
-        start + Offset(x * module, y * module) & Size.square(module),
-        dark,
-      );
-    }
+  if (real) {
+    // Whole pixels: all squares have the same size.
+    paintCodeCard(canvas, projectCodeCard, projectCode, 6 * 100 / side);
+  } else {
+    paintCodeCard(canvas, const Rect.fromLTWH(30, 64.5, 40, 40), _qr, 3);
   }
 }
 

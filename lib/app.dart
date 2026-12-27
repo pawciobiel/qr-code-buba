@@ -10,8 +10,25 @@ import 'settings/app_theme.dart';
 
 const appName = 'QR Code Buba';
 
-/// To add a language: add it here, and to each `*.i18n.dart` file.
-const appLanguages = {'en': 'English', 'pl': 'Polski'};
+/// To add a language: add it here, and to each `*.i18n.dart` file. The app uses
+/// the first one if it does not have the language of the phone.
+const appLanguages = {
+  'en': 'English',
+  'de': 'Deutsch',
+  'es': 'Español',
+  'it': 'Italiano',
+  'lv': 'Latviešu',
+  'lt': 'Lietuvių',
+  'pl': 'Polski',
+  'pt-BR': 'Português (Brasil)',
+  'pt': 'Português (Portugal)',
+  'sk': 'Slovenčina',
+  'sv': 'Svenska',
+  'uk': 'Українська',
+  'zh': '中文（简体）',
+  'ja': '日本語',
+  'ko': '한국어',
+};
 
 class BubaApp extends StatelessWidget {
   const BubaApp({
@@ -27,7 +44,7 @@ class BubaApp extends StatelessWidget {
   Widget build(BuildContext context) => I18n(
     initialLocale: initialLocale,
     autoSaveLocale: true,
-    supportedLocales: [for (final code in appLanguages.keys) Locale(code)],
+    supportedLocales: [for (final code in appLanguages.keys) code.asLocale],
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
     child: _App(home),
   );

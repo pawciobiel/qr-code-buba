@@ -5,6 +5,9 @@
 A safe QR code scanner for Android. It is easy to use, works without Google
 services, and never opens anything by itself.
 
+- In 15 languages: English, German, Spanish, Italian, Latvian, Lithuanian,
+  Polish, Portuguese (Brazil and Portugal), Slovak, Swedish, Ukrainian,
+  Chinese, Japanese and Korean.
 - Live scan, torch, copy, and the last 100 codes.
 - Shows the real site, all parameters and warnings before a link opens.
 - Opens only `http` and `https`. Does not open sites on the lists of
@@ -12,9 +15,9 @@ services, and never opens anything by itself.
 - The scanned codes stay on the phone. The app downloads whole lists, and
   does not send the address that it checks.
 
-| Scan | A site on a list | No danger found | Several codes | Settings |
-|---|---|---|---|---|
-| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_scan.png" width="160" alt="Scan"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_danger.png" width="160" alt="A site on a list"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_safe.png" width="160" alt="No danger found"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_choose.png" width="160" alt="Several codes"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_settings.png" width="160" alt="Settings"> |
+| Scan | A site on a list | No danger found | Several codes | Settings | About |
+|---|---|---|---|---|---|
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_scan.png" width="140" alt="Scan"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_danger.png" width="140" alt="A site on a list"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_safe.png" width="140" alt="No danger found"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_choose.png" width="140" alt="Several codes"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_settings.png" width="140" alt="Settings"> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_about.png" width="140" alt="About"> |
 
 Application ID: `com.pgbsoftware.buba`.
 
@@ -57,7 +60,7 @@ has `storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
 - **Storage:** Hive CE without encryption. Backup is off in the manifest,
   because the history can have Wi-Fi passwords.
 - **i18n:** `i18n_extension`, the English text is the key, one `*.i18n.dart` next
-  to each page. The page tests fail if a Polish text on the page is missing.
+  to each page. The page tests fail if a text in any language is missing.
 - **Themes:** green, pink, dark. Buttons are at least 68 px high, with a label
   and space between them. Colour is never the only sign: add an icon and a text.
 
@@ -108,7 +111,7 @@ copy each day, when the user opens the app.
 - [x] Test on a real phone: camera, torch, speed of the scan (moto g56 5G).
 - [ ] Make a release signing key and `android/key.properties`.
 - [ ] Add lists of dangerous sites for Slovakia, Italy and Ukraine.
-- [ ] Add languages: Ukrainian, Italian, Slovak, maybe Lithuanian.
+- [ ] Ask native speakers to check the languages other than Polish and English.
 - [ ] Publish `v1.0.0` on GitHub with signed APKs.
 - [ ] Publish on F-Droid (its policy asks for 6 months of public development:
       June 2027, or some users before that).

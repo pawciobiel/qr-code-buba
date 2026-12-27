@@ -6,9 +6,105 @@ extension HistoryPageStrings on String {
 
 final _t =
     Translations.byText('en') +
-    {'en': 'History', 'pl': 'Historia'} +
-    {'en': 'No codes yet', 'pl': 'Nie ma jeszcze kodów'} +
-    {'en': 'Delete all', 'pl': 'Usuń wszystko'} +
-    {'en': 'Delete the whole history?', 'pl': 'Usunąć całą historię?'} +
-    {'en': 'Delete', 'pl': 'Usuń'} +
-    {'en': 'Keep', 'pl': 'Zostaw'};
+    {
+      'en': 'History',
+      'pl': 'Historia',
+      'de': 'Verlauf',
+      'es': 'Historial',
+      'it': 'Cronologia',
+      'ja': '履歴',
+      'ko': '기록',
+      'lt': 'Istorija',
+      'lv': 'Vēsture',
+      'pt': 'Histórico',
+      'pt-BR': 'Histórico',
+      'sk': 'História',
+      'sv': 'Historik',
+      'uk': 'Історія',
+      'zh': '历史记录',
+    } +
+    {
+      'en': 'No codes yet',
+      'pl': 'Nie ma jeszcze kodów',
+      'de': 'Noch keine Codes',
+      'es': 'Todavía no hay códigos',
+      'it': 'Ancora nessun codice',
+      'ja': 'まだコードがありません',
+      'ko': '아직 코드가 없습니다',
+      'lt': 'Kodų dar nėra',
+      'lv': 'Vēl nav kodu',
+      'pt': 'Ainda não há códigos',
+      'pt-BR': 'Ainda não há códigos',
+      'sk': 'Zatiaľ žiadne kódy',
+      'sv': 'Inga koder ännu',
+      'uk': 'Кодів ще немає',
+      'zh': '还没有二维码',
+    } +
+    {
+      'en': 'Delete all',
+      'pl': 'Usuń wszystko',
+      'de': 'Alles löschen',
+      'es': 'Borrar todo',
+      'it': 'Elimina tutto',
+      'ja': 'すべて削除',
+      'ko': '모두 삭제',
+      'lt': 'Ištrinti viską',
+      'lv': 'Dzēst visu',
+      'pt': 'Apagar tudo',
+      'pt-BR': 'Apagar tudo',
+      'sk': 'Vymazať všetko',
+      'sv': 'Radera allt',
+      'uk': 'Видалити все',
+      'zh': '全部删除',
+    } +
+    {
+      'en': 'Delete the whole history?',
+      'pl': 'Usunąć całą historię?',
+      'de': 'Den ganzen Verlauf löschen?',
+      'es': '¿Borrar todo el historial?',
+      'it': 'Eliminare tutta la cronologia?',
+      'ja': '履歴をすべて削除しますか？',
+      'ko': '전체 기록을 삭제할까요?',
+      'lt': 'Ištrinti visą istoriją?',
+      'lv': 'Dzēst visu vēsturi?',
+      'pt': 'Apagar todo o histórico?',
+      'pt-BR': 'Apagar todo o histórico?',
+      'sk': 'Vymazať celú históriu?',
+      'sv': 'Radera hela historiken?',
+      'uk': 'Видалити всю історію?',
+      'zh': '删除全部历史记录？',
+    } +
+    {
+      'en': 'Delete',
+      'pl': 'Usuń',
+      'de': 'Löschen',
+      'es': 'Borrar',
+      'it': 'Elimina',
+      'ja': '削除',
+      'ko': '삭제',
+      'lt': 'Ištrinti',
+      'lv': 'Dzēst',
+      'pt': 'Apagar',
+      'pt-BR': 'Apagar',
+      'sk': 'Vymazať',
+      'sv': 'Radera',
+      'uk': 'Видалити',
+      'zh': '删除',
+    } +
+    {
+      'en': 'Keep',
+      'pl': 'Zostaw',
+      'de': 'Behalten',
+      'es': 'Conservar',
+      'it': 'Conserva',
+      'ja': '残す',
+      'ko': '유지',
+      'lt': 'Palikti',
+      'lv': 'Paturēt',
+      'pt': 'Manter',
+      'pt-BR': 'Manter',
+      'sk': 'Ponechať',
+      'sv': 'Behåll',
+      'uk': 'Залишити',
+      'zh': '保留',
+    };

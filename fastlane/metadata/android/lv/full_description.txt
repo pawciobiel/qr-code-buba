@@ -1,0 +1,15 @@
+QR Code Buba ir vienkāršs un drošs QR kodu skeneris ikvienam, arī bērniem un cilvēkiem bez tehniskām zināšanām. Tas pats neko neatver.
+
+* Skenē tikai pēc pogas nospiešanas. Ja redzami vairāki kodi, jūs izvēlaties vienu.
+* Parāda saites īsto galamērķi un visus parametrus un jautā pirms atvēršanas.
+* Brīdina par īsajām saitēm, lapām bez šifrēšanas, līdzīgiem burtiem, sociālajiem tīkliem un citu.
+* Pārbauda katru saiti tālrunī pēc bīstamu vietņu sarakstiem: CERT Polska un Phishing.Database. Katru sarakstu var izslēgt.
+* Var bloķēt saites uz sociālajiem tīkliem un video vietnēm.
+* Wi-Fi, kontaktus un citus kodus rāda tikai kā kopējamu tekstu.
+* Tālrunī glabā pēdējos 100 kodus. Ir lukturītis, lielas pogas un trīs motīvi.
+
+Bez reklāmām, bez konta, bez izsekošanas, bez Google pakalpojumiem. Lietotne izmanto internetu tikai sarakstu lejupielādei. Tā nekad nesūta skenētu adresi pārbaudei.
+
+Nevienā sarakstā nav visu bīstamo vietņu. Ja saite izskatās dīvaini, neatveriet to.
+
+QR Code Buba ir neatkarīgs projekts. Sarakstu autori to neatbalsta un nesertificē.

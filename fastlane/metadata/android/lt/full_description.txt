@@ -1,0 +1,15 @@
+„QR Code Buba“ yra paprastas ir saugus QR kodų skaitytuvas visiems, taip pat vaikams ir žmonėms be techninių žinių. Jis pats nieko neatidaro.
+
+* Skenuoja tik paspaudus mygtuką. Jei matyti keli kodai, pasirenkate vieną.
+* Rodo tikrąjį nuorodos tikslą ir visus parametrus bei klausia prieš atidarydamas.
+* Įspėja apie trumpąsias nuorodas, puslapius be šifravimo, panašias raides, socialinius tinklus ir kt.
+* Tikrina kiekvieną nuorodą telefone pagal pavojingų svetainių sąrašus: „CERT Polska“ ir „Phishing.Database“. Kiekvieną sąrašą galima išjungti.
+* Gali blokuoti nuorodas į socialinius tinklus ir vaizdo įrašų svetaines.
+* „Wi-Fi“, kontaktus ir kitus kodus rodo tik kaip tekstą, kurį galima kopijuoti.
+* Telefone saugo paskutinius 100 kodų. Turi žibintuvėlį, didelius mygtukus ir tris temas.
+
+Be reklamų, be paskyros, be sekimo, be „Google“ paslaugų. Programėlė naudoja internetą tik sąrašams atsiųsti. Ji niekada nesiunčia nuskaityto adreso patikrinti.
+
+Joks sąrašas neapima visų pavojingų svetainių. Jei nuoroda atrodo keistai, neatidarykite jos.
+
+„QR Code Buba“ yra nepriklausomas projektas. Sąrašų autoriai jo neremia ir nesertifikuoja.

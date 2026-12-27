@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:i18n_extension/i18n_extension.dart' show I18n;
+import 'package:i18n_extension/i18n_extension.dart'
+    show I18n, I18nStringExtension;
 
 import '../app.dart';
 import '../blocklist/blocklist_provider.dart';
@@ -18,7 +19,7 @@ class SettingsPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = ref.watch(appThemeProvider);
-    final forced = I18n.forcedLocale?.languageCode;
+    final forced = I18n.forcedLocale?.toLanguageTag();
     return Scaffold(
       appBar: AppBar(title: Text('Settings'.i18n)),
       body: SafeArea(
@@ -45,18 +46,11 @@ class SettingsPage extends ConsumerWidget {
               ),
             _Title('Language'.i18n),
             _Option(
-              label: 'Same as the phone'.i18n,
-              leading: const Icon(Icons.smartphone_rounded, size: 32),
-              selected: forced == null,
-              onTap: () => I18n.of(context).resetLocale(),
+              label: appLanguages[forced] ?? 'Same as the phone'.i18n,
+              leading: const Icon(Icons.language_rounded, size: 32),
+              selected: false,
+              onTap: () => _chooseLanguage(context, forced),
             ),
-            for (final MapEntry(key: code, value: name) in appLanguages.entries)
-              _Option(
-                label: name,
-                leading: const Icon(Icons.language_rounded, size: 32),
-                selected: forced == code,
-                onTap: () => I18n.of(context).locale = Locale(code),
-              ),
             _Title('Social media and videos'.i18n),
             Card(
               clipBehavior: Clip.antiAlias,
@@ -123,6 +117,40 @@ class SettingsPage extends ConsumerWidget {
         ),
       ),
     );
+  }
+}
+
+/// A list of its own: in the settings, all languages would take much space.
+Future<void> _chooseLanguage(BuildContext context, String? forced) async {
+  final code = await showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (sheet) => ListView(
+      shrinkWrap: true,
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
+      children: [
+        _Option(
+          label: 'Same as the phone'.i18n,
+          leading: const Icon(Icons.smartphone_rounded, size: 32),
+          selected: forced == null,
+          onTap: () => Navigator.pop(sheet, ''),
+        ),
+        for (final MapEntry(key: code, value: name) in appLanguages.entries)
+          _Option(
+            label: name,
+            leading: const Icon(Icons.language_rounded, size: 32),
+            selected: forced == code,
+            onTap: () => Navigator.pop(sheet, code),
+          ),
+      ],
+    ),
+  );
+  if (code == null || !context.mounted) return;
+  if (code.isEmpty) {
+    I18n.of(context).resetLocale();
+  } else {
+    I18n.of(context).locale = code.asLocale;
   }
 }
 

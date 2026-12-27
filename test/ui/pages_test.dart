@@ -78,7 +78,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [blocklistProvider.overrideWith(_FakeBlocklist.new)],
-        child: BubaApp(initialLocale: Locale(locale), home: page),
+        child: BubaApp(initialLocale: locale.asLocale, home: page),
       ),
     );
     await tester.pumpAndSettle();
@@ -184,7 +184,12 @@ void main() {
     final context = tester.element(find.byType(SettingsPage));
     expect(Theme.of(context).colorScheme.primary, AppTheme.pink.seed);
 
-    await tester.scrollUntilVisible(find.text('English'), 100);
+    final language = find.byIcon(Icons.language_rounded);
+    await tester.scrollUntilVisible(language, 100);
+    await tester.ensureVisible(language);
+    await tester.pumpAndSettle();
+    await tester.tap(language);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
@@ -334,5 +339,71 @@ void main() {
     await tester.pumpAndSettle();
     final button = find.widgetWithText(OutlinedButton, 'Licencje');
     expect(tester.getBottomLeft(button).dy, lessThanOrEqualTo(640 - 48));
+  });
+
+  // The set-up fails a test with a missing text or a text that is too wide.
+  for (final code in appLanguages.keys) {
+    testWidgets('all pages work in $code', (tester) async {
+      Future<void> scrollThrough(Widget page) async {
+        await tester.pumpWidget(const SizedBox());
+        await show(tester, page, locale: code);
+        expect(I18n.locale.toLanguageTag(), code);
+        for (var i = 0; i < 12; i++) {
+          await tester.drag(
+            find.byType(Scrollable).first,
+            const Offset(0, -300),
+          );
+          await tester.pumpAndSettle();
+        }
+      }
+
+      for (final page in const [
+        SettingsPage(),
+        AboutPage(),
+        ResultPage('https://login.evil.com/?password=a'),
+        ResultPage('http://bit.ly:81/a.apk?token=1&u=https://example.com'),
+        ResultPage('https://www.instagram.com/a'),
+        ResultPage('WIFI:S:Szkola;T:nopass;;'),
+        ResultPage('javascript:alert(1)'),
+      ]) {
+        await scrollThrough(page);
+      }
+      await tester.pumpWidget(const SizedBox());
+      await show(tester, const HistoryPage(), locale: code);
+    });
+  }
+
+  testWidgets('each language has all warnings', (tester) async {
+    for (final code in appLanguages.keys) {
+      await tester.pumpWidget(const SizedBox());
+      await show(tester, const SizedBox(), locale: code);
+      final texts = LinkWarning.values.map(warningText).toSet();
+      expect(texts, hasLength(LinkWarning.values.length), reason: code);
+    }
+  });
+
+  test('each language has a page in the stores', () {
+    final folders = [
+      for (final folder in Directory('fastlane/metadata/android').listSync())
+        folder.uri.pathSegments.lastWhere((part) => part.isNotEmpty),
+    ];
+    for (final code in appLanguages.keys) {
+      final store = code == 'pt' ? 'pt-PT' : code;
+      expect(
+        folders.where((f) => f == store || f.startsWith('$store-')),
+        hasLength(1),
+        reason: code,
+      );
+    }
+    for (final folder in folders) {
+      String read(String name) =>
+          File('fastlane/metadata/android/$folder/$name')
+              .readAsStringSync()
+              .trim();
+      // The limits of Google Play.
+      expect(read('title.txt').length, lessThanOrEqualTo(30));
+      expect(read('short_description.txt').length, lessThanOrEqualTo(80));
+      expect(read('full_description.txt').length, lessThanOrEqualTo(4000));
+    }
   });
 }
