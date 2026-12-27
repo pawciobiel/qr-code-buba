@@ -43,4 +43,5 @@ final _t =
       'en': 'Your codes stay on this phone. Buba uses the internet only to download the lists of dangerous sites.',
       'pl': 'Twoje kody zostają w tym telefonie. Buba używa internetu tylko do pobierania list niebezpiecznych stron.',
     } +
+    {'en': 'About', 'pl': 'O aplikacji'} +
     {'en': 'Licences', 'pl': 'Licencje'};

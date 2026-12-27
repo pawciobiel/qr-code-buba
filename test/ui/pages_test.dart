@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,6 +16,7 @@ import 'package:qr_code_buba/result/result_page.dart';
 import 'package:qr_code_buba/result/result_page.i18n.dart';
 import 'package:qr_code_buba/scanner/code_chooser.dart';
 import 'package:qr_code_buba/scanner/scan_button.dart';
+import 'package:qr_code_buba/settings/about_page.dart';
 import 'package:qr_code_buba/settings/app_theme.dart';
 import 'package:qr_code_buba/settings/settings_page.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -293,5 +296,43 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('settings open "About" with the link to the code', (
+    tester,
+  ) async {
+    await show(tester, const SettingsPage());
+    final button = find.text('O aplikacji');
+    await tester.scrollUntilVisible(button, 100);
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.text('Wersja $appVersion'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('github.com/pawciobiel/qr-code-buba'),
+      100,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Kod źródłowy na GitHubie'), findsOneWidget);
+  });
+
+  test('"About" has the version of the app', () {
+    expect(
+      File('pubspec.yaml').readAsStringSync(),
+      contains('version: $appVersion+'),
+    );
+  });
+
+  testWidgets('the navigation bar does not cover the last button', (
+    tester,
+  ) async {
+    tester.view.padding = const FakeViewPadding(bottom: 48);
+    await show(tester, const SettingsPage());
+    await tester.scrollUntilVisible(find.text('Licencje'), 100);
+    await tester.drag(find.byType(ListView), const Offset(0, -2000));
+    await tester.pumpAndSettle();
+    final button = find.widgetWithText(OutlinedButton, 'Licencje');
+    expect(tester.getBottomLeft(button).dy, lessThanOrEqualTo(640 - 48));
   });
 }

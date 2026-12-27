@@ -42,11 +42,13 @@ class HistoryPage extends ConsumerWidget {
                 ],
               ),
             )
-          : ListView.separated(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
-              itemCount: entries.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 12),
-              itemBuilder: (_, i) => _EntryTile(entries[i]),
+          : SafeArea(
+              child: ListView.separated(
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
+                itemCount: entries.length,
+                separatorBuilder: (_, _) => const SizedBox(height: 12),
+                itemBuilder: (_, i) => _EntryTile(entries[i]),
+              ),
             ),
     );
   }

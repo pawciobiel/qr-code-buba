@@ -99,7 +99,7 @@ copy each day, when the user opens the app.
 
 ## TODO
 
-- [ ] Test on a real phone: camera, torch, speed of the scan.
+- [x] Test on a real phone: camera, torch, speed of the scan (moto g56 5G).
 - [ ] Make a release signing key and `android/key.properties`.
 - [ ] Add lists of dangerous sites for Slovakia, Italy and Ukraine.
 - [ ] Add languages: Ukrainian, Italian, Slovak, maybe Lithuanian.
