@@ -128,10 +128,10 @@ copy each day, when the user opens the app.
 ## TODO
 
 - [x] Test on a real phone: camera, torch, speed of the scan (moto g56 5G).
-- [ ] Make the release signing key: `go-task release:key`.
+- [x] Make the release signing key: `go-task release:key`.
 - [ ] Add lists of dangerous sites for Slovakia, Italy and Ukraine.
 - [ ] Ask native speakers to check the languages other than Polish and English.
-- [ ] Publish `v1.0.0` on GitHub: `go-task release`.
+- [x] Publish `v1.0.0` on GitHub: `go-task release`.
 - [ ] Publish on F-Droid (its policy asks for 6 months of public development:
       June 2027, or some users before that).
 - [ ] Publish on Google Play (needs a privacy policy).
