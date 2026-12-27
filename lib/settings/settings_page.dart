@@ -46,9 +46,12 @@ class SettingsPage extends ConsumerWidget {
               ),
             _Title('Language'.i18n),
             _Option(
-              label: appLanguages[forced] ?? 'Same as the phone'.i18n,
+              label:
+                  appLanguages[forced] ??
+                  '${'Same as the phone'.i18n} (${appLanguages[I18n.locale.toLanguageTag()] ?? appLanguages[I18n.locale.languageCode] ?? appLanguages['en']})',
               leading: const Icon(Icons.language_rounded, size: 32),
               selected: false,
+              opensList: true,
               onTap: () => _chooseLanguage(context, forced),
             ),
             _Title('Social media and videos'.i18n),
@@ -126,25 +129,9 @@ Future<void> _chooseLanguage(BuildContext context, String? forced) async {
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
-    builder: (sheet) => ListView(
-      shrinkWrap: true,
-      padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
-      children: [
-        _Option(
-          label: 'Same as the phone'.i18n,
-          leading: const Icon(Icons.smartphone_rounded, size: 32),
-          selected: forced == null,
-          onTap: () => Navigator.pop(sheet, ''),
-        ),
-        for (final MapEntry(key: code, value: name) in appLanguages.entries)
-          _Option(
-            label: name,
-            leading: const Icon(Icons.language_rounded, size: 32),
-            selected: forced == code,
-            onTap: () => Navigator.pop(sheet, code),
-          ),
-      ],
-    ),
+    showDragHandle: true,
+    clipBehavior: Clip.antiAlias,
+    builder: (_) => _LanguageList(forced),
   );
   if (code == null || !context.mounted) return;
   if (code.isEmpty) {
@@ -152,6 +139,71 @@ Future<void> _chooseLanguage(BuildContext context, String? forced) async {
   } else {
     I18n.of(context).locale = code.asLocale;
   }
+}
+
+/// Returns the code of the language, or an empty text for that of the phone.
+class _LanguageList extends StatefulWidget {
+  const _LanguageList(this.forced);
+
+  final String? forced;
+
+  @override
+  State<_LanguageList> createState() => _LanguageListState();
+}
+
+class _LanguageListState extends State<_LanguageList> {
+  final _selected = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    // The language in use can be far down the list.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final context = _selected.currentContext;
+      if (context != null) Scrollable.ensureVisible(context, alignment: 0.5);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => FractionallySizedBox(
+    heightFactor: 0.85,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(22, 0, 22, 14),
+          child: Text(
+            'Language'.i18n,
+            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+          ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              0,
+              16,
+              16 + MediaQuery.paddingOf(context).bottom,
+            ),
+            child: Column(
+              children: [
+                for (final MapEntry(key: code, value: name) in {
+                  '': 'Same as the phone'.i18n,
+                  ...appLanguages,
+                }.entries)
+                  _Option(
+                    key: code == (widget.forced ?? '') ? _selected : null,
+                    label: name,
+                    selected: code == (widget.forced ?? ''),
+                    onTap: () => Navigator.pop(context, code),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _BlocklistsCard extends ConsumerStatefulWidget {
@@ -267,16 +319,21 @@ class _Title extends StatelessWidget {
 
 class _Option extends StatelessWidget {
   const _Option({
+    super.key,
     required this.label,
-    required this.leading,
     required this.selected,
     required this.onTap,
+    this.leading,
+    this.opensList = false,
   });
 
   final String label;
-  final Widget leading;
   final bool selected;
   final VoidCallback onTap;
+  final Widget? leading;
+
+  /// Shows an arrow: the choice is on another page.
+  final bool opensList;
 
   @override
   Widget build(BuildContext context) {
@@ -302,11 +359,12 @@ class _Option extends StatelessWidget {
               child: Row(
                 spacing: 16,
                 children: [
-                  SizedBox(
-                    width: 40,
-                    height: 40,
-                    child: Center(child: leading),
-                  ),
+                  if (leading != null)
+                    SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: Center(child: leading),
+                    ),
                   Expanded(
                     child: Text(
                       label,
@@ -316,6 +374,8 @@ class _Option extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (opensList)
+                    const Icon(Icons.expand_more_rounded, size: 32),
                   if (selected)
                     Icon(
                       Icons.check_circle_rounded,

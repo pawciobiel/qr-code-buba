@@ -190,6 +190,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(language);
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('English'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
@@ -405,5 +407,35 @@ void main() {
       expect(read('short_description.txt').length, lessThanOrEqualTo(80));
       expect(read('full_description.txt').length, lessThanOrEqualTo(4000));
     }
+  });
+
+  testWidgets('the last language is above the navigation bar', (tester) async {
+    tester.view.padding = const FakeViewPadding(bottom: 48);
+    await show(tester, const SettingsPage());
+    Future<void> open() async {
+      final tile = find.byIcon(Icons.expand_more_rounded);
+      await tester.ensureVisible(tile);
+      await tester.pumpAndSettle();
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+    }
+
+    await tester.scrollUntilVisible(
+      find.byIcon(Icons.expand_more_rounded),
+      100,
+    );
+    await open();
+    final last = find.text(appLanguages.values.last);
+    await tester.ensureVisible(last);
+    await tester.drag(last, const Offset(0, -600));
+    await tester.pumpAndSettle();
+    expect(tester.getBottomLeft(last).dy, lessThan(640 - 48));
+    await tester.tap(last);
+    await tester.pumpAndSettle();
+    expect(find.text('설정'), findsOneWidget);
+
+    // The list opens at the language in use.
+    await open();
+    expect(last.hitTestable(), findsWidgets);
   });
 }
