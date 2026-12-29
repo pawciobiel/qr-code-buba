@@ -63,6 +63,11 @@ has `storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
    `pubspec.yaml` on GitHub.
 4. `go-task play` collects the files for Google Play in `build/play`.
 
+F-Droid can build exactly the same APKs (checked on 2026-12-29 in its build image), so
+it can publish them with our signature. `go-task release` builds in
+`/tmp/qr-code-buba`, because the C++ libraries contain the paths of their sources.
+Do not change this directory, and keep the exact version of Flutter in `pubspec.yaml`.
+
 The version is in `pubspec.yaml` and in `lib/settings/about_page.dart`. The number
 after `+` must increase for each release.
 

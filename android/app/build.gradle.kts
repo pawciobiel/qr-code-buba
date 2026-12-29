@@ -9,6 +9,7 @@ plugins {
 // The release key. Without this file, release builds use the debug key.
 val keyFile = rootProject.file("key.properties")
 val key = Properties().apply { if (keyFile.exists()) keyFile.inputStream().use(::load) }
+val keyName = if (keyFile.exists()) "release" else "debug"
 
 android {
     namespace = "io.github.pawciobiel.buba"
@@ -60,7 +61,8 @@ android {
         }
         release {
             manifestPlaceholders["appLabel"] = "QR Code Buba"
-            signingConfig = signingConfigs.getByName(if (keyFile.exists()) "release" else "debug")
+            // No spaces in the value: F-Droid finds and removes this line.
+            signingConfig = signingConfigs.getByName(keyName)
         }
         // The profile type of Flutter.
         maybeCreate("profile").manifestPlaceholders["appLabel"] = "QR Code Buba"

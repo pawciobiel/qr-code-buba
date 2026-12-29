@@ -3,10 +3,12 @@ description: "Safe QR code scanner"
 
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.1+2
+version: 1.0.2+3
 
 environment:
   sdk: ^3.14.4
+  # F-Droid reads the version of Flutter from this line.
+  flutter: 3.50.4
 
 dependencies:
   flutter:

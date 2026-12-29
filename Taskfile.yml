@@ -41,6 +41,12 @@ tasks:
       - '{{.RUN}} flutter build apk --release --split-per-abi {{.CLI_ARGS}}'
       - ls -lh {{.APK}}/*-release.apk
 
+  apk:publish:
+    desc: Build the APKs to publish, from the last commit. F-Droid can build the same files
+    cmds:
+      - tool/build_release.sh {{.CLI_ARGS}}
+      - ls -lh {{.APK}}/*-release.apk
+
   release:key:
     desc: Make the release signing key (once). Asks for a password
     interactive: true
@@ -52,7 +58,7 @@ tasks:
     cmds:
       - tool/release.sh
       - task: check
-      - task: apk:release
+      - task: apk:publish
       - tool/release.sh publish
 
   play:

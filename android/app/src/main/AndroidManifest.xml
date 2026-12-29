@@ -46,6 +46,11 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!-- Without this line, the default depends on the channel of the SDK, and
+             F-Droid cannot build the same APK. The app has no platform views. -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableHcpp"
+            android:value="false"/>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

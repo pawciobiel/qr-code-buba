@@ -7,7 +7,7 @@ import '../widgets/mascot_with_code.dart';
 import 'about_page.i18n.dart';
 
 /// The same as in `pubspec.yaml`: a test compares them.
-const appVersion = '1.0.1';
+const appVersion = '1.0.2';
 
 const _sourceCode = 'github.com/pawciobiel/qr-code-buba';
 
